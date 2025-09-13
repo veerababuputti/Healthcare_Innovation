@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Login/Register</title>
+  <link rel="stylesheet" href="../css/login.css"/>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <!-- Sign Up Form -->
+    <div class="form-container sign-up-container">
+      <form id="signupForm">
+        <h2 class="title animation" style="--i: 1;">Sign Up</h2>
+        <div class="input-box animation" style="--i: 2;">
+          <input type="text" id="signupName" required />
+          <label>Full Name</label>
+          <i class='bx bxs-user'></i>
+        </div>
+        <div class="input-box animation" style="--i: 3;">
+          <input type="email" id="signupEmail" required />
+          <label>Email Address</label>
+          <i class='bx bxs-envelope'></i>
+        </div>
+        <div class="input-box animation" style="--i: 4;">
+          <input type="password" id="signupPassword" required minlength="6" />
+          <label>Password</label>
+          <i class='bx bxs-lock-alt'></i>
+        </div>
+        <div class="input-box animation" style="--i: 5;">
+          <input type="password" id="signupConfirm" required minlength="6" />
+          <label>Confirm Password</label>
+          <i class='bx bxs-lock'></i>
+        </div>
+        <div class="input-box animation" style="--i: 6;">
+          <input type="date" id="signupDob" required />
+        </div>
+        <button type="submit" class="btn animation" style="--i: 9;">Sign Up</button>
+      </form>
+    </div>
+
+    <!-- Sign In Form -->
+    <div class="form-container sign-in-container">
+      <form id="signinForm">
+        <h2 class="title animation" style="--i: 1;">Sign In</h2>
+        <div class="input-box animation" style="--i: 2;">
+          <input type="email" id="signinEmail" required />
+          <label>Email</label>
+          <i class='bx bxs-envelope'></i>
+        </div>
+        <div class="input-box animation" style="--i: 3;">
+          <input type="password" id="signinPassword" required />
+          <label>Password</label>
+          <i class='bx bxs-lock-alt'></i>
+        </div>
+        <a href="#" class="forgot animation" style="--i: 4;">Forgot your password?</a>
+        <button type="submit" class="btn animation" style="--i: 5;">Sign In</button>
+      </form>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-panel overlay-left">
+          <h2>Welcome Back!</h2>
+          <p>To keep connected with us please login with your personal info</p>
+          <button class="btn outline" id="signIn">Sign In</button>
+        </div>
+        <div class="overlay-panel overlay-right">
+          <h2>Hello, Friend!</h2>
+          <p>Enter your details and start your journey with us</p>
+          <button class="btn outline" id="signUp">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    document.getElementById('signUp').addEventListener('click', () => {
+      container.classList.add("right-panel-active");
+    });
+    document.getElementById('signIn').addEventListener('click', () => {
+      container.classList.remove("right-panel-active");
+    });
+
+    // ---------- SIGN UP ----------
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const password = document.getElementById("signupPassword").value;
+      const confirm = document.getElementById("signupConfirm").value;
+      if (password !== confirm) {
+        alert("Passwords do not match.");
+        return;
+      }
+      const data = {
+        name: document.getElementById("signupName").value,
+        email: document.getElementById("signupEmail").value,
+        password: password,
+        dob: document.getElementById("signupDob").value
+      };
+      fetch("/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(result => {
+        alert(result.message);
+        if (result.success) {
+          document.getElementById("signupForm").reset();
+        }
+      })
+      .catch(() => alert("Signup failed. Please try again."));
+    });
+
+    // ---------- SIGN IN ----------
+    document.getElementById("signinForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = {
+        email: document.getElementById("signinEmail").value,
+        password: document.getElementById("signinPassword").value
+      };
+      fetch("/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(result => {
+        alert(result.message);
+        if (result.success) {
+          window.location.href = "dashboard.html";
+        }
+      })
+      .catch(() => alert("Signin failed. Please try again."));
+    });
+  </script>
+
+</body>
+</html>

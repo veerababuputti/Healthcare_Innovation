@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Symptom Tracker</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <h2>Smart Symptom Tracker</h2>
+    <nav>
+      <!-- <a href="#">Dashboard</a> -->
+    <a href="#">Dashboard</a>
+    <a href="profile.html">Profile</a>
+     <a href="recomendation.html">Recomendation</a>
+    <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="two-column">
+      <!-- Symptom Logging Form -->
+      <section class="card">
+        <h3>Log Today’s Symptoms</h3>
+        <form id="symptomForm">
+          <label for="symptom">Describe Symptoms:</label>
+          <textarea id="symptom" required></textarea>
+
+          <label for="severity">Severity:</label>
+          <select id="severity" required>
+            <option value="" disabled selected>Select severity</option>
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+          </select>
+
+          <button type="submit">Add Log</button>
+        </form>
+      </section>
+
+      <!-- Logs History -->
+      <section class="card">
+        <h3>Logs History</h3>
+        <ul id="logsList"></ul>
+        <div class="export-buttons">
+          <button id="downloadPDF">Download PDF Report</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Trends Chart -->
+    <section class="card full-width">
+      <h3>Health Trends</h3>
+      <canvas id="trendChart"></canvas>
+    </section>
+  </main>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

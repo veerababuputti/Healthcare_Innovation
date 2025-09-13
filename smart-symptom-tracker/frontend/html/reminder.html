@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - Symptom Tracker</title>
+  <link rel="stylesheet" href="../css/reminder.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <h2>Smart Symptom Tracker</h2>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="settings.html" class="active">Settings</a>
+      <a href="recommendations.html">Recommendations</a>
+      <a href="consultation.html">Consultation</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Settings -->
+   
+  <main class="container">
+    <section class="card">
+      <h3>Reminder Settings</h3>
+      <form id="reminderForm">
+        <label for="reminderTask">Task:</label>
+        <input type="text" id="reminderTask" required placeholder="Enter your task" />
+
+        <label for="reminderDate">Date:</label>
+        <input type="date" id="reminderDate" required />
+
+        <label for="reminderHour">Time:</label>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <select id="reminderHour" required>
+            <option value="">HH</option>
+            <option value="01">01</option>
+            <option value="02">02</option>
+            <option value="03">03</option>
+            <option value="04">04</option>
+            <option value="05">05</option>
+            <option value="06">06</option>
+            <option value="07">07</option>
+            <option value="08">08</option>
+            <option value="09">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+          </select>
+          :
+          <select id="reminderMinute" required>
+            <option value="">MM</option>
+            <option value="00">00</option>
+            <option value="05">05</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+            <option value="35">35</option>
+            <option value="40">40</option>
+            <option value="45">45</option>
+            <option value="50">50</option>
+            <option value="55">55</option>
+          </select>
+          <select id="reminderAMPM" required>
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+
+        <label for="reminderMobile">Mobile Number:</label>
+        <input type="text" id="reminderMobile" required placeholder="Enter mobile number" pattern="[0-9]{10}" maxlength="10" />
+
+        <button type="submit">Save Reminder</button>
+      </form>
+      <p id="reminderStatus"></p>
+
+      <h4>Saved Reminders</h4>
+      <ul id="reminderList"></ul>
+    </section>
+  </main>
+
+  <button id="sendRecommendationBtn" style="margin:2rem auto;display:block;padding:0.8rem 1.5rem;background:#0077b6;color:white;border:none;border-radius:6px;cursor:pointer;">Send Recommendation</button>
+  <script src="../js/reminder.js"></script>
+</body>
+</html>

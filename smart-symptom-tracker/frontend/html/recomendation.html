@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Recommendations - Symptom Tracker</title>
+  <link rel="stylesheet" href="../css/recomendation.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <h2>Smart Symptom Tracker</h2>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <!-- <a href="settings.html">Settings</a> -->
+      <a href="recommendations.html" class="active">Recommendations</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Recommendation Content -->
+  <main class="container">
+    <section class="card">
+      <h3 style="color: black;">Get Medical Recommendation</h3>
+      <form id="recommendationForm">
+
+        <label for="disease">Enter disease:</label>
+        <input type="text" id="disease" placeholder="e.g., flu, diabetes" required />
+
+        <label for="severity">Severity:</label>
+        <select id="severity" required>
+          <option value="" disabled selected>Select severity</option>
+          <option value="mild">Mild</option>
+          <option value="medium">Medium</option>
+          <option value="heavy">Heavy</option>
+        </select>
+
+        <button type="submit">Get Recommendation</button>
+      </form>
+
+  <div id="recommendationResult" class="result"></div>
+  <div id="consultDoctorContainer"></div>
+    </section>
+  </main>
+
+  <script src="../js/recomendation.js"></script>
+</body>
+</html>
